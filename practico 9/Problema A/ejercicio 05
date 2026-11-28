@@ -1,0 +1,77 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int MAX = 20;
+
+void registrarProductos(string productos[], string marcas[], int cantidades[], int &n);
+int buscarExacto(const string productos[], const string marcas[], int n, string nom, string mar);
+void registrarVenta(const string productos[], const string marcas[], int cantidades[], int n);
+
+int main() {
+    string productos[MAX];
+    string marcas[MAX];
+    int cantidades[MAX];
+    int n = 0;
+
+    registrarProductos(productos, marcas, cantidades, n);
+    registrarVenta(productos, marcas, cantidades, n);
+
+    return 0;
+}
+
+void registrarProductos(string productos[], string marcas[], int cantidades[], int &n) {
+    int cantRegistrar;
+    do {
+        cout << "Cantidad de productos a registrar (1 - 20): ";
+        cin >> cantRegistrar;
+    } while (cantRegistrar < 1 || cantRegistrar > MAX);
+    cin.ignore();
+
+    for (int i = 0; i < cantRegistrar; i++) {
+        cout << "Producto " << i + 1 << " - Nombre: ";
+        getline(cin, productos[i]);
+        cout << "Marca: ";
+        getline(cin, marcas[i]);
+        cout << "Stock: ";
+        cin >> cantidades[i];
+        cin.ignore();
+        n++;
+    }
+}
+
+int buscarExacto(const string productos[], const string marcas[], int n, string nom, string mar) {
+    for (int i = 0; i < n; i++) {
+        if (productos[i].compare(nom) == 0 && marcas[i].compare(mar) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void registrarVenta(const string productos[], const string marcas[], int cantidades[], int n) {
+    string nom, mar;
+    int unidades;
+
+    cout << "--- REGISTRAR VENTA ---" << endl;
+    cout << "Nombre exacto del producto: ";
+    getline(cin, nom);
+    cout << "Marca exacta: ";
+    getline(cin, mar);
+
+    int idx = buscarExacto(productos, marcas, n, nom, mar);
+    if (idx == -1) {
+        cout << "Producto no encontrado." << endl;
+        return;
+    }
+
+    cout << "Unidades disponibles: " << cantidades[idx] << ". Unidades a vender: ";
+    cin >> unidades;
+    if (unidades <= 0 || unidades > cantidades[idx]) {
+        cout << "Error: Cantidad de venta invalida. No se modifico el stock." << endl;
+        return;
+    }
+
+    cantidades[idx] -= unidades;
+    cout << "Venta realizada. Quedan " << cantidades[idx] << " unidades." << endl;
+}
