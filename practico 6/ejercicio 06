@@ -1,0 +1,49 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+void leerCoeficientes(double &a, double &b, double &c);
+void resolverTodosCasos(double a, double b, double c);
+
+int main() {
+    double a, b, c;
+    leerCoeficientes(a, b, c);
+    resolverTodosCasos(a, b, c);
+    return 0;
+}
+
+void leerCoeficientes(double &a, double &b, double &c) {
+    cout << "Ingrese a, b y c: ";
+    cin >> a >> b >> c;
+}
+
+void resolverTodosCasos(double a, double b, double c) {
+    if (a == 0) {
+        if (b == 0) {
+            if (c == 0) {
+                cout << "Identidad: infinitas soluciones (0 = 0)." << endl;
+            } else {
+                cout << "Ecuacion inconsistente: sin solucion." << endl;
+            }
+        } else {
+            double x = -c / b;
+            cout << "Ecuacion lineal. Solucion unica: x = " << x << endl;
+        }
+    } else {
+        double d = b * b - 4 * a * c;
+        if (d > 0) {
+            double x1 = (-b + sqrt(d)) / (2 * a);
+            double x2 = (-b - sqrt(d)) / (2 * a);
+            cout << "Dos raices reales distintas: x1 = " << x1 << ", x2 = " << x2 << endl;
+        } else if (d == 0) {
+            double x1 = -b / (2 * a);
+            cout << "Una raiz real doble: x1 = x2 = " << x1 << endl;
+        } else {
+            double parteReal = -b / (2 * a);
+            double parteImag = sqrt(-d) / (2 * a);
+            cout << "Dos raices complejas conjugadas:" << endl;
+            cout << "x1 = " << parteReal << " + " << parteImag << "i" << endl;
+            cout << "x2 = " << parteReal << " - " << parteImag << "i" << endl;
+        }
+    }
+}
