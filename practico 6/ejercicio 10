@@ -1,0 +1,49 @@
+#include <iostream>
+using namespace std;
+
+double calcularNotaFinal(double p1, double p2, double practico, double finalEx, int faltas);
+void evaluarAlumno();
+
+int main() {
+    char continuar;
+    do {
+        evaluarAlumno();
+        cout << "
+Desea calcular la nota de otro alumno? (S/N): ";
+        cin >> continuar;
+    } while (continuar == 'S' || continuar == 's');
+    return 0;
+}
+
+double calcularNotaFinal(double p1, double p2, double practico, double finalEx, int faltas) {
+    double limiteFaltas = 0.20 * 48.0; // 9.6 clases
+    if (faltas > limiteFaltas) {
+        finalEx = 0;
+    }
+    double promParciales = (p1 + p2) / 2.0;
+    return (promParciales * 0.40) + (practico * 0.20) + (finalEx * 0.40);
+}
+
+void evaluarAlumno() {
+    double p1, p2, practico, finalEx;
+    int faltas;
+
+    cout << "Ingrese nota Parcial 1 (0-100): ";
+    cin >> p1;
+    cout << "Ingrese nota Parcial 2 (0-100): ";
+    cin >> p2;
+    cout << "Ingrese nota Examen Practico (0-100): ";
+    cin >> practico;
+    cout << "Ingrese nota Examen Final (0-100): ";
+    cin >> finalEx;
+    cout << "Ingrese numero de faltas: ";
+    cin >> faltas;
+
+    double nf = calcularNotaFinal(p1, p2, practico, finalEx, faltas);
+    cout << "Nota Final (Promedio): " << nf << endl;
+    if (nf >= 51) {
+        cout << "Estado: APROBADO" << endl;
+    } else {
+        cout << "Estado: REPROBADO" << endl;
+    }
+}
