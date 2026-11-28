@@ -1,0 +1,109 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int MAX = 20;
+
+void registrarProductos(string productos[], string marcas[], int cantidades[], int &n);
+void corregirNombre(string productos[], int n);
+void agregarPrefijo(string productos[], int n);
+void quitarPrefijo(string productos[], int n);
+
+int main() {
+    string productos[MAX];
+    string marcas[MAX];
+    int cantidades[MAX];
+    int n = 0, op;
+
+    registrarProductos(productos, marcas, cantidades, n);
+
+    do {
+        cout << "1. Sustituir fragmento"
+                "2. Agregar prefijo PRO-"
+                "3. Quitar prefijo PRO-"
+                "0. Salir"
+                "Opcion: ";
+        cin >> op;
+        cin.ignore();
+        if (op == 1) corregirNombre(productos, n);
+        else if (op == 2) agregarPrefijo(productos, n);
+        else if (op == 3) quitarPrefijo(productos, n);
+    } while (op != 0);
+
+    return 0;
+}
+
+void registrarProductos(string productos[], string marcas[], int cantidades[], int &n) {
+    int cantRegistrar;
+    do {
+        cout << "Cantidad de productos a registrar (1 - 20): ";
+        cin >> cantRegistrar;
+    } while (cantRegistrar < 1 || cantRegistrar > MAX);
+    cin.ignore();
+
+    for (int i = 0; i < cantRegistrar; i++) {
+        cout << "Producto " << i + 1 << " - Nombre: ";
+        getline(cin, productos[i]);
+        cout << "Marca: ";
+        getline(cin, marcas[i]);
+        cout << "Stock: ";
+        cin >> cantidades[i];
+        cin.ignore();
+        n++;
+    }
+}
+
+void corregirNombre(string productos[], int n) {
+    int idx;
+    string buscar, nuevo;
+    cout << "Indice del producto (0 - " << n - 1 << "): ";
+    cin >> idx;
+    cin.ignore();
+    if (idx < 0 || idx >= n) return;
+
+    cout << "Fragmento a sustituir: ";
+    getline(cin, buscar);
+    cout << "Fragmento nuevo: ";
+    getline(cin, nuevo);
+
+    size_t pos = productos[idx].find(buscar);
+    if (pos < productos[idx].length()) {
+        string antes = productos[idx];
+        productos[idx].replace(pos, buscar.length(), nuevo);
+        cout << "Antes: " << antes << " -> Despues: " << productos[idx] << endl;
+    } else {
+        cout << "Fragmento no encontrado." << endl;
+    }
+}
+
+void agregarPrefijo(string productos[], int n) {
+    int idx;
+    cout << "Indice del producto (0 - " << n - 1 << "): ";
+    cin >> idx;
+    cin.ignore();
+    if (idx < 0 || idx >= n) return;
+
+    if (productos[idx].find("PRO-") == 0) {
+        cout << "El producto ya tiene el prefijo PRO-." << endl;
+        return;
+    }
+    string antes = productos[idx];
+    productos[idx].insert(0, "PRO-");
+    cout << "Antes: " << antes << " -> Despues: " << productos[idx] << endl;
+}
+
+void quitarPrefijo(string productos[], int n) {
+    int idx;
+    cout << "Indice del producto (0 - " << n - 1 << "): ";
+    cin >> idx;
+    cin.ignore();
+    if (idx < 0 || idx >= n) return;
+
+    if (productos[idx].find("PRO-") == 0 && productos[idx].length() >= 4) {
+        string antes = productos[idx];
+        productos[idx].erase(0, 4);
+        cout << "Antes: " << antes << " -> Despues: " << productos[idx] << endl;
+    } else {
+        cout << "El producto no tiene el prefijo PRO-." << endl;
+    }
+}
