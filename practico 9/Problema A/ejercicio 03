@@ -1,0 +1,59 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int MAX = 20;
+
+void registrarProductos(string productos[], string marcas[], int cantidades[], int &n);
+void buscarProductos(const string productos[], const string marcas[], const int cantidades[], int n);
+
+int main() {
+    string productos[MAX];
+    string marcas[MAX];
+    int cantidades[MAX];
+    int n = 0;
+
+    registrarProductos(productos, marcas, cantidades, n);
+    buscarProductos(productos, marcas, cantidades, n);
+
+    return 0;
+}
+
+void registrarProductos(string productos[], string marcas[], int cantidades[], int &n) {
+    int cantRegistrar;
+    do {
+        cout << "Cantidad de productos a registrar (1 - 20): ";
+        cin >> cantRegistrar;
+    } while (cantRegistrar < 1 || cantRegistrar > MAX);
+    cin.ignore();
+
+    for (int i = 0; i < cantRegistrar; i++) {
+        cout << "Producto " << i + 1 << " - Nombre: ";
+        getline(cin, productos[i]);
+        cout << "Marca: ";
+        getline(cin, marcas[i]);
+        cout << "Stock: ";
+        cin >> cantidades[i];
+        cin.ignore();
+        n++;
+    }
+}
+
+void buscarProductos(const string productos[], const string marcas[], const int cantidades[], int n) {
+    string palabra;
+    cout << "
+Ingrese palabra a buscar en el nombre del producto: ";
+    getline(cin, palabra);
+
+    int coincidencias = 0;
+    for (int i = 0; i < n; i++) {
+        if (productos[i].find(palabra) < productos[i].length()) {
+            cout << "Indice: " << i << " | Producto: " << productos[i]
+                 << " | Marca: " << marcas[i] << " | Stock: " << cantidades[i] << endl;
+            coincidencias++;
+        }
+    }
+    if (coincidencias == 0) {
+        cout << "No se encontraron resultados." << endl;
+    }
+}
