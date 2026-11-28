@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+void leerHorario(int &h, int &m, int &s);
+int convertirASegundos(int h, int m, int s);
+void mostrarDiferencia(int totalSeg);
+
+int main() {
+    int h1, m1, s1, h2, m2, s2;
+    cout << "Primer horario (h m s): ";
+    leerHorario(h1, m1, s1);
+    cout << "Segundo horario (h m s): ";
+    leerHorario(h2, m2, s2);
+
+    int dif = convertirASegundos(h2, m2, s2) - convertirASegundos(h1, m1, s1);
+    mostrarDiferencia(dif);
+    return 0;
+}
+
+void leerHorario(int &h, int &m, int &s) {
+    cin >> h >> m >> s;
+}
+
+int convertirASegundos(int h, int m, int s) {
+    return h * 3600 + m * 60 + s;
+}
+
+void mostrarDiferencia(int totalSeg) {
+    int h = totalSeg / 3600;
+    int m = (totalSeg % 3600) / 60;
+    int s = totalSeg % 60;
+    cout << "Tiempo transcurrido: " << h << ":" << m << ":" << s << endl;
+}
