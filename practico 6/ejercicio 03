@@ -1,0 +1,37 @@
+#include <iostream>
+using namespace std;
+
+int leerNumero();
+void descomponer(int N, int &u, int &d, int &c, int &m);
+void mostrar(int u, int d, int c, int m);
+
+int main() {
+    int N, u, d, c, m;
+    N = leerNumero();
+    descomponer(N, u, d, c, m);
+    mostrar(u, d, c, m);
+    return 0;
+}
+
+int leerNumero() {
+    int N;
+    do {
+        cout << "Ingrese un entero positivo menor que 10000: ";
+        cin >> N;
+    } while (N <= 0 || N >= 10000);
+    return N;
+}
+
+void descomponer(int N, int &u, int &d, int &c, int &m) {
+    u = N % 10;
+    d = (N / 10) % 10;
+    c = (N / 100) % 10;
+    m = (N / 1000) % 10;
+}
+
+void mostrar(int u, int d, int c, int m) {
+    cout << "Unidades de mil (m): " << m << endl;
+    cout << "Centenas (c): " << c << endl;
+    cout << "Decenas (d): " << d << endl;
+    cout << "Unidades (u): " << u << endl;
+}
