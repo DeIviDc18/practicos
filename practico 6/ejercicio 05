@@ -1,0 +1,31 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+void leerFecha(int &dia, int &mes, int &anio);
+string determinarEstacion(int dia, int mes);
+
+int main() {
+    int dia, mes, anio;
+    leerFecha(dia, mes, anio);
+    cout << "Estacion: " << determinarEstacion(dia, mes) << endl;
+    return 0;
+}
+
+void leerFecha(int &dia, int &mes, int &anio) {
+    cout << "Ingrese dia, mes y anio: ";
+    cin >> dia >> mes >> anio;
+}
+
+string determinarEstacion(int dia, int mes) {
+    int fecha = mes * 100 + dia;
+    if (fecha >= 321 && fecha < 621) {
+        return "otono";
+    } else if (fecha >= 621 && fecha < 921) {
+        return "invierno";
+    } else if (fecha >= 921 && fecha < 1221) {
+        return "primavera";
+    } else {
+        return "verano";
+    }
+}
