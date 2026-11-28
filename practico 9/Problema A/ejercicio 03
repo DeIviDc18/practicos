@@ -18,7 +18,6 @@ int main() {
 
     return 0;
 }
-
 void registrarProductos(string productos[], string marcas[], int cantidades[], int &n) {
     int cantRegistrar;
     do {
