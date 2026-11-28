@@ -1,0 +1,37 @@
+#include <iostream>
+using namespace std;
+
+void leerSistema(double &a, double &b, double &c, double &d, double &e, double &f);
+void resolverSistema(double a, double b, double c, double d, double e, double f);
+
+int main() {
+    double a, b, c, d, e, f;
+    leerSistema(a, b, c, d, e, f);
+    resolverSistema(a, b, c, d, e, f);
+    return 0;
+}
+
+void leerSistema(double &a, double &b, double &c, double &d, double &e, double &f) {
+    cout << "Ecuacion 1 (aX + bY = c) -> Ingrese a, b, c: ";
+    cin >> a >> b >> c;
+    cout << "Ecuacion 2 (dX + eY = f) -> Ingrese d, e, f: ";
+    cin >> d >> e >> f;
+}
+
+void resolverSistema(double a, double b, double c, double d, double e, double f) {
+    double det = a * e - b * d;
+    double detX = c * e - b * f;
+    double detY = a * f - c * d;
+
+    if (det != 0) {
+        double X = detX / det;
+        double Y = detY / det;
+        cout << "Solucion unica: X = " << X << ", Y = " << Y << endl;
+    } else {
+        if (detX == 0 && detY == 0) {
+            cout << "Existen infinitas soluciones (rectas coincidentes)." << endl;
+        } else {
+            cout << "No existe solucion (rectas paralelas)." << endl;
+        }
+    }
+}
