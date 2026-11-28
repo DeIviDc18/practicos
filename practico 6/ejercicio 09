@@ -1,0 +1,51 @@
+#include <iostream>
+using namespace std;
+
+double areaCuadrado(double L);
+double areaCirculo(double R);
+double areaTriangulo(double B, double H);
+
+int main() {
+    int opcion;
+    double L, R, B, H;
+
+    cout << "1. Cuadrado" << endl;
+    cout << "2. Circulo" << endl;
+    cout << "3. Triangulo" << endl;
+    cout << "Elija una opcion: ";
+    cin >> opcion;
+
+    switch (opcion) {
+        case 1:
+            cout << "Ingrese lado L: ";
+            cin >> L;
+            cout << "Area = " << areaCuadrado(L) << endl;
+            break;
+        case 2:
+            cout << "Ingrese radio R: ";
+            cin >> R;
+            cout << "Area = " << areaCirculo(R) << endl;
+            break;
+        case 3:
+            cout << "Ingrese base B y altura H: ";
+            cin >> B >> H;
+            cout << "Area = " << areaTriangulo(B, H) << endl;
+            break;
+        default:
+            cout << "Opcion no valida." << endl;
+    }
+    return 0;
+}
+
+double areaCuadrado(double L) {
+    return L * L;
+}
+
+double areaCirculo(double R) {
+    const double PI = 3.141592653589793;
+    return PI * R * R;
+}
+
+double areaTriangulo(double B, double H) {
+    return (B * H) / 2.0;
+}
