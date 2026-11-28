@@ -1,0 +1,62 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int MAX = 20;
+
+void registrarProductos(string productos[], string marcas[], int cantidades[], int &n);
+string generarCodigo(string nombre);
+void mostrarStockBajo(const string productos[], const string marcas[], const int cantidades[], int n);
+
+int main() {
+    string productos[MAX];
+    string marcas[MAX];
+    int cantidades[MAX];
+    int n = 0;
+
+    registrarProductos(productos, marcas, cantidades, n);
+    mostrarStockBajo(productos, marcas, cantidades, n);
+
+    return 0;
+}
+
+void registrarProductos(string productos[], string marcas[], int cantidades[], int &n) {
+    int cantRegistrar;
+    do {
+        cout << "Cantidad de productos a registrar (1 - 20): ";
+        cin >> cantRegistrar;
+    } while (cantRegistrar < 1 || cantRegistrar > MAX);
+    cin.ignore();
+
+    for (int i = 0; i < cantRegistrar; i++) {
+        cout << "Producto " << i + 1 << " - Nombre: ";
+        getline(cin, productos[i]);
+        cout << "Marca: ";
+        getline(cin, marcas[i]);
+        cout << "Stock: ";
+        cin >> cantidades[i];
+        cin.ignore();
+        n++;
+    }
+}
+
+string generarCodigo(string nombre) {
+    if (nombre.length() >= 3) {
+        return nombre.substr(0, 3);
+    }
+    return nombre;
+}
+
+void mostrarStockBajo(const string productos[], const string marcas[], const int cantidades[], int n) {
+    int cont = 0;
+    cout << "--- ALERTAS DE STOCK BAJO (< 5 unidades) ---" << endl;
+    for (int i = 0; i < n; i++) {
+        if (cantidades[i] < 5) {
+            cout << "ALERTA -> Codigo: " << generarCodigo(productos[i])
+                 << " | Producto: " << productos[i] << " (" << marcas[i]
+                 << ") | Stock: " << cantidades[i] << endl;
+            cont++;
+        }
+    }
+    cout << "Cantidad de productos con stock bajo: " << cont << endl;
+}
