@@ -1,0 +1,75 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int MAX = 20;
+
+void registrarProductos(string productos[], string marcas[], int cantidades[], int &n);
+void reponerStock(const string productos[], const string marcas[], int cantidades[], int n);
+
+int main() {
+    string productos[MAX];
+    string marcas[MAX];
+    int cantidades[MAX];
+    int n = 0;
+
+    registrarProductos(productos, marcas, cantidades, n);
+    reponerStock(productos, marcas, cantidades, n);
+
+    return 0;
+}
+
+void registrarProductos(string productos[], string marcas[], int cantidades[], int &n) {
+    int cantRegistrar;
+    do {
+        cout << "Cantidad de productos a registrar (1 - 20): ";
+        cin >> cantRegistrar;
+    } while (cantRegistrar < 1 || cantRegistrar > MAX);
+    cin.ignore();
+
+    for (int i = 0; i < cantRegistrar; i++) {
+        cout << "Producto " << i + 1 << " - Nombre: ";
+        getline(cin, productos[i]);
+        cout << "Marca: ";
+        getline(cin, marcas[i]);
+        cout << "Stock: ";
+        cin >> cantidades[i];
+        cin.ignore();
+        n++;
+    }
+}
+
+void reponerStock(const string productos[], const string marcas[], int cantidades[], int n) {
+    string nom;
+    int recibidas;
+
+    cout << "--- REPONER EXISTENCIAS ---" << endl;    
+    cout << "Nombre del producto a buscar: ";
+    getline(cin, nom);
+
+    int idx = -1;
+    for (int i = 0; i < n; i++) {
+        if (productos[i].find(nom) < productos[i].length()) {
+            idx = i;
+            break;
+        }
+    }
+
+    if (idx == -1) {
+        cout << "Producto no encontrado." << endl;
+        return;
+    }
+
+    cout << "Producto: " << productos[idx] << " (" << marcas[idx] << ")" << endl;
+    cout << "Unidades recibidas: ";
+    cin >> recibidas;
+    if (recibidas <= 0) {
+        cout << "Error: La reposicion debe ser positiva." << endl;
+        return;
+    }
+
+    int anterior = cantidades[idx];
+    cantidades[idx] += recibidas;
+    cout << "Cantidad anterior: " << anterior << " + Recibida: " << recibidas
+         << " = Total: " << cantidades[idx] << " unidades." << endl;
+}
